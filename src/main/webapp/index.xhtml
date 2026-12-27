@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" lang="ru">
+<h:head>
+  <title>ИДО · Учебный процесс</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="admin.css"/>
+</h:head>
+<h:body>
+  <aside>
+    <a class="brand" href="#home"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 15L20 6L37 15L20 24Z M9 19V28Q20 36 31 28V19 M37 15V28"/></svg>ИДО</a>
+    <nav id="nav"></nav>
+    <small>Институт дополнительного образования</small>
+  </aside>
+  <main id="main"></main>
+  <dialog id="modal"><form id="edit"></form></dialog>
+  <div role="status" id="notice"></div>
+  <h:form id="bridge" prependId="false" style="display:none">
+    <h:inputHidden id="section" value="#{admin.section}"/>
+    <h:inputHidden id="operation" value="#{admin.operation}"/>
+    <h:inputHidden id="payload" value="#{admin.payload}"/>
+    <h:commandButton id="send" action="#{admin.execute}" value="Выполнить">
+      <f:ajax execute="@form" render="response" onevent="afterRequest" onerror="requestError"/>
+    </h:commandButton>
+    <h:panelGroup id="response">
+      <h:outputText id="snapshot" value="#{admin.snapshot}"/>
+      <h:outputText id="error" value="#{admin.error}"/>
+      <h:outputText id="saved" value="#{admin.savedId}"/>
+    </h:panelGroup>
+  </h:form>
+  <script src="admin.js"></script>
+</h:body>
+</html>

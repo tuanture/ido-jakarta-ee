@@ -1,0 +1,17 @@
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.2">
+  <persistence-unit name="idoPU" transaction-type="JTA">
+    <jta-data-source>jdbc/ido</jta-data-source>
+    <class>ru.ido.model.Program</class>
+    <class>ru.ido.model.StudyGroup</class>
+    <class>ru.ido.model.Student</class>
+    <class>ru.ido.model.Enrollment</class>
+    <class>ru.ido.model.Contract</class>
+    <class>ru.ido.model.EducationOrder</class>
+    <class>ru.ido.model.OrderItem</class>
+    <class>ru.ido.model.EducationDocument</class>
+    <shared-cache-mode>NONE</shared-cache-mode>
+    <properties>
+      <property name="jakarta.persistence.schema-generation.database.action" value="none"/>
+    </properties>
+  </persistence-unit>
+</persistence>
